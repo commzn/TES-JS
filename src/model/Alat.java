@@ -26,4 +26,12 @@ public abstract class Alat {
     public String getNama() {
         return nama;
     }
+
+    public String getKodeAlat() {
+        return kodeAlat;
+    }
+
+    public int getTahunPerolehan() {
+        return tahunPerolehan;
+    }
 }
