@@ -5,13 +5,16 @@ import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import eksepsi.PeminjamanSudahDitutupException;
 import model.Alat;
 import model.Mahasiswa;
 import model.Petugas;
+import model.StatusAlat;
 
 public class Peminjaman {
 
     private static final int BATAS_HARI_PINJAM = 7;
+    private static final long TARIF_DENDA_PER_HARI = 2000;
 
     private final String nomorPeminjaman;
     private final LocalDate tanggalPinjam;
@@ -53,9 +56,24 @@ public class Peminjaman {
         return total;
     }
 
-    // Tugas mandiri 1: mencatat pengembalian pada tanggal hari ini
-    public void kembalikan() {
+    // mencatat pengembalian pada tanggal hari ini; hanya boleh satu kali
+    public void kembalikan() throws PeminjamanSudahDitutupException {
+        if (tanggalKembali != null) {
+            throw new PeminjamanSudahDitutupException(nomorPeminjaman, tanggalKembali);
+        }
         this.tanggalKembali = LocalDate.now();
+        for (DetailPeminjaman d : detail) {
+            d.getAlat().setStatus(StatusAlat.TERSEDIA);
+        }
+    }
+
+    public boolean sudahKembali() {
+        return tanggalKembali != null;
+    }
+
+    // tarif dua ribu rupiah per hari keterlambatan
+    public long hitungDenda() {
+        return hitungHariTerlambat() * TARIF_DENDA_PER_HARI;
     }
 
     // Tugas mandiri 2: selisih hari di atas batas tujuh hari sejak tanggal pinjam.

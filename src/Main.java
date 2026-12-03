@@ -1,9 +1,10 @@
 import java.time.LocalDate;
-import layanan.InventarisLab;
-import model.*;
-import java.util.Comparator;
 import java.util.List;
+import java.util.Scanner;
+import eksepsi.*;
 import koleksi.Keranjang;
+import layanan.*;
+import model.*;
 import pembanding.UrutNama;
 import pembanding.UrutStatusLaluNama;
 import pembanding.UrutTahun;
@@ -20,6 +21,7 @@ public class Main {
                 "SN-LP002-8841", "Lab Pemrograman 2");
         Proyektor pro = new Proyektor("PJ-001", "Epson EB-X51", 2022, 3300, 1200,
                 "SN-PJ001-5520", "Ruang Kelas B3");
+        Komponen km2 = new Komponen("KM-002", "Adaptor USB-C ke HDMI", 2022, 3, 5);
 
         inventaris.tambah(lap);
         inventaris.tambah(lap2);
@@ -31,7 +33,7 @@ public class Main {
         inventaris.tambah(new AlatUkur("AU-002", "Osiloskop Rigol", 2021,
                 "hertz", LocalDate.now().minusMonths(4)));
         inventaris.tambah(new Komponen("KM-001", "Kabel HDMI 2 meter", 2021, 12, 5));
-        inventaris.tambah(new Komponen("KM-002", "Adaptor USB-C ke HDMI", 2022, 3, 5));
+        inventaris.tambah(km2);
 
         System.out.println("=== Status seluruh alat ===");
         inventaris.cetakStatus();
@@ -70,15 +72,15 @@ public class Main {
 
         System.out.println();
         System.out.println("=== Job Sheet 4, tugas mandiri: keterlambatan ===");
-        pinjam.kembalikan();
-        System.out.println(pinjam.getNomorPeminjaman() + " dikembalikan hari ini, terlambat "
+        cobaKembalikan(pinjam);
+        System.out.println(pinjam.getNomorPeminjaman() + " terlambat "
                 + pinjam.hitungHariTerlambat() + " hari");
 
         Peminjaman lama = new Peminjaman("PJM-0002", mhs, ptg, LocalDate.now().minusDays(10));
         lama.tambahDetail(lap, 1);
         System.out.println(lama.getNomorPeminjaman() + " dipinjam 10 hari lalu, belum kembali, terlambat "
                 + lama.hitungHariTerlambat() + " hari");
-        lama.kembalikan();
+        cobaKembalikan(lama);
         System.out.println(lama.getNomorPeminjaman() + " setelah dikembalikan, terlambat "
                 + lama.hitungHariTerlambat() + " hari");
 
@@ -115,12 +117,86 @@ public class Main {
         System.out.println("Jumlah alat sebelum: " + inventaris.semuaAlat().size());
         inventaris.hapusYangTidakSiap();
         System.out.println("Jumlah alat sesudah hapusYangTidakSiap: " + inventaris.semuaAlat().size());
+
+        System.out.println();
+        System.out.println("=== Job Sheet 6: aturan bisnis peminjaman ===");
+        LayananPeminjaman layanan = new LayananPeminjaman();
+        cobaPinjam(layanan, mhs, ptg, lap2);   // laptop tanpa charger
+        cobaPinjam(layanan, mhs, ptg, km2);    // komponen dengan stok di bawah minimum
+        cobaPinjam(layanan, mhs, ptg, lap);    // laptop yang siap
+        cobaPinjam(layanan, mhs, ptg, lap);    // laptop yang sama sekali lagi
+
+        System.out.println("Uji kuota (batas " + Mahasiswa.KUOTA_PEMINJAMAN + " alat):");
+        Mahasiswa budi = new Mahasiswa("2205062002", "Budi Hartono", "TRPL");
+        for (int i = 1; i <= 4; i++) {
+            Komponen kabel = new Komponen("KM-10" + i, "Kabel LAN " + i, 2023, 20, 5);
+            cobaPinjam(layanan, budi, ptg, kabel);
+        }
+
+        System.out.println();
+        System.out.println("=== Job Sheet 6: validasi masukan ===");
+        ValidatorAlat validator = new ValidatorAlat();
+        int tahunDepan = LocalDate.now().getYear() + 1;
+        cobaValidasi(validator, new Komponen("KM-200", "Kabel Baru", 2024, 5, 2));
+        cobaValidasi(validator, new Komponen("", "Kabel Tanpa Kode", 2024, 5, 2));
+        cobaValidasi(validator, new Komponen("KM-201", "   ", 2024, 5, 2));
+        cobaValidasi(validator, new Komponen("KM-202", "Kabel Kuno", 1985, 5, 2));
+        cobaValidasi(validator, new Komponen("KM-203", "Kabel Masa Depan", tahunDepan, 5, 2));
+
+        System.out.println();
+        System.out.println("=== Job Sheet 6, tugas mandiri: pengembalian dan denda ===");
+        System.out.println("Mengembalikan " + lama.getNomorPeminjaman() + " untuk kedua kalinya:");
+        cobaKembalikan(lama);
+        System.out.println("Denda " + lama.getNomorPeminjaman() + ": Rp" + lama.hitungDenda());
+
+        System.out.println();
+        System.out.println("=== Job Sheet 6: masukan pengguna ===");
+        ujiTangguh();
     }
 
     private static void cetakUrutan(String judul, List<Alat> hasil) {
         System.out.println("--- " + judul + " ---");
         for (Alat a : hasil) {
             System.out.println(a.laporanRingkas() + " " + a.getTahunPerolehan());
+        }
+    }
+
+    private static void cobaPinjam(LayananPeminjaman layanan, Mahasiswa mhs,
+                                   Petugas ptg, Alat alat) {
+        try {
+            Peminjaman p = layanan.pinjam(mhs, ptg, alat, 1);
+            System.out.println(" BERHASIL " + p.getNomorPeminjaman());
+        } catch (SipalabException e) {
+            System.out.println(" DITOLAK " + e.getMessage());
+        }
+    }
+
+    private static void cobaKembalikan(Peminjaman p) {
+        try {
+            p.kembalikan();
+            System.out.println(" BERHASIL dikembalikan " + p.getNomorPeminjaman());
+        } catch (SipalabException e) {
+            System.out.println(" DITOLAK " + e.getMessage());
+        }
+    }
+
+    private static void cobaValidasi(ValidatorAlat validator, Alat alat) {
+        try {
+            validator.periksa(alat);
+            System.out.println(" LOLOS " + alat.getKodeAlat());
+        } catch (DataTidakValidException e) {
+            System.out.println(" DITOLAK [" + e.getNamaKolom() + "] " + e.getMessage());
+        }
+    }
+
+    public static void ujiTangguh() {
+        Scanner masukan = new Scanner(System.in);
+        System.out.print("Masukkan tahun perolehan: ");
+        try {
+            int tahun = Integer.parseInt(masukan.nextLine());
+            System.out.println("Tahun tercatat: " + tahun);
+        } catch (NumberFormatException e) {
+            System.out.println("Tahun harus berupa angka, contoh 2024.");
         }
     }
 }
