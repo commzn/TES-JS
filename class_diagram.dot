@@ -1,0 +1,43 @@
+digraph SIPALAB {
+  rankdir=BT; splines=true; nodesep=0.5; ranksep=0.8;
+  node [shape=record, fontname="Helvetica", fontsize=10, style=filled, fillcolor="#FFFFFF"];
+  edge [fontname="Helvetica", fontsize=9];
+
+  Alat [label="{«abstract»\nAlat|# kodeAlat : String\l# nama : String\l# tahunPerolehan : int\l|+ deskripsi() : String\l+ siapDipinjam() : boolean \{abstract\}\l+ laporanRingkas() : String\l+ getNama() : String\l}", fillcolor="#E8F0FE"];
+  Laptop [label="{Laptop|- ramGB : int\l- chargerLengkap : boolean\l- nomorSeri : String\l- lokasiTerakhir : String\l|+ siapDipinjam() : boolean\l}"];
+  Proyektor [label="{Proyektor|- lumen : int\l- jamPakaiLampu : int\l- nomorSeri : String\l- lokasiTerakhir : String\l|+ siapDipinjam() : boolean\l}"];
+  AlatUkur [label="{AlatUkur|- satuan : String\l- kalibrasiTerakhir : LocalDate\l|+ siapDipinjam() : boolean\l}"];
+  Komponen [label="{Komponen|- jumlahStok : int\l- jumlahMinimum : int\l|+ siapDipinjam() : boolean\l}"];
+
+  Kalibrasiable [label="{«interface»\nKalibrasiable||+ perluKalibrasi() : boolean\l+ jatuhTempoKalibrasi() : LocalDate\l+ statusKalibrasi() : String\l}", fillcolor="#FFF4E0"];
+  Terlacak [label="{«interface»\nTerlacak||+ nomorSeri() : String\l+ lokasiTerakhir() : String\l+ ringkasanLacak() : String\l}", fillcolor="#FFF4E0"];
+  DapatDipinjamKeluar [label="{«interface»\nDapatDipinjamKeluar||+ izinPinjamKeluar() : boolean\l+ batasHariPinjamKeluar() : int\l+ catatanPinjamKeluar() : String\l}", fillcolor="#FFF4E0"];
+
+  Mahasiswa [label="{Mahasiswa|- nim : String\l- nama : String\l- programStudi : String\l}"];
+  Petugas [label="{Petugas|- nip : String\l- nama : String\l}"];
+  Peminjaman [label="{Peminjaman|- nomorPeminjaman : String\l- tanggalPinjam : LocalDate\l- tanggalKembali : LocalDate\l|+ tambahDetail(alat, jumlah)\l+ totalItem() : int\l+ kembalikan()\l+ hitungHariTerlambat() : long\l}", fillcolor="#E6F4EA"];
+  DetailPeminjaman [label="{DetailPeminjaman|- jumlah : int\l|+ baris() : String\l}", fillcolor="#E6F4EA"];
+  Laboratorium [label="{Laboratorium|- kodeLab : String\l- nama : String\l|+ tambahAlat(alat)\l+ jumlahAlat() : int\l}", fillcolor="#E6F4EA"];
+  InventarisLab [label="{InventarisLab||+ tambah(alat)\l+ cetakStatus()\l+ cetakJadwalKalibrasi()\l+ hitungSiapDipinjam() : int\l+ daftarTidakSiap() : List\l}"];
+
+  // pewarisan
+  Laptop -> Alat [arrowhead=empty];
+  Proyektor -> Alat [arrowhead=empty];
+  AlatUkur -> Alat [arrowhead=empty];
+  Komponen -> Alat [arrowhead=empty];
+  // realisasi interface
+  AlatUkur -> Kalibrasiable [arrowhead=empty, style=dashed];
+  Laptop -> Terlacak [arrowhead=empty, style=dashed];
+  Proyektor -> Terlacak [arrowhead=empty, style=dashed];
+  Laptop -> DapatDipinjamKeluar [arrowhead=empty, style=dashed];
+  // komposisi: belah ketupat penuh di sisi wadah (Peminjaman)
+  DetailPeminjaman -> Peminjaman [arrowhead=diamond, headlabel="1", taillabel="1..*", label="komposisi"];
+  // asosiasi
+  DetailPeminjaman -> Alat [arrowhead=vee, label="asosiasi", taillabel="*", headlabel="1"];
+  Peminjaman -> Mahasiswa [arrowhead=vee, label="asosiasi"];
+  Peminjaman -> Petugas [arrowhead=vee, label="asosiasi"];
+  // agregasi: belah ketupat kosong di sisi wadah (Laboratorium)
+  Alat -> Laboratorium [arrowhead=odiamond, label="agregasi", taillabel="*", headlabel="1"];
+  // inventaris menampung Alat (agregasi)
+  Alat -> InventarisLab [arrowhead=odiamond, label="agregasi"];
+}
