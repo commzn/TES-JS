@@ -1,7 +1,7 @@
 package model;
 
 /*
- * Alasan pemilihan interface BisaDibawaKeluar:
+ * Alasan pemilihan interface DapatDipinjamKeluar:
  * Kemampuan dipinjam ke luar kampus bukan jenis alat, melainkan kemampuan
  * tambahan, sehingga lebih tepat berupa interface daripada method di kelas Alat.
  * Interface ini hanya dipasang pada Laptop, karena laptop bersifat portabel dan
@@ -11,16 +11,16 @@ package model;
  * lemari laboratorium. Jika dipasang pada semua kelas, interface ini tidak lagi
  * membedakan apa pun dan menyesatkan pembaca kode.
  */
-public interface BisaDibawaKeluar {
+public interface DapatDipinjamKeluar {
 
-    boolean izinBawaKeluar();
+    boolean izinPinjamKeluar();
 
-    int batasHariBawaKeluar();
+    int batasHariPinjamKeluar();
 
-    default String catatanBawaKeluar() {
-        if (izinBawaKeluar()) {
-            return "BOLEH dibawa keluar kampus maksimal " + batasHariBawaKeluar() + " hari";
+    default String catatanPinjamKeluar() {
+        if (izinPinjamKeluar()) {
+            return "BOLEH dipinjam keluar kampus maksimal " + batasHariPinjamKeluar() + " hari";
         }
-        return "TIDAK BOLEH dibawa keluar kampus";
+        return "TIDAK BOLEH dipinjam keluar kampus";
     }
 }

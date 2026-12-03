@@ -1,6 +1,6 @@
 package model;
 
-public class Laptop extends Alat implements Terlacak, BisaDibawaKeluar {
+public class Laptop extends Alat implements Terlacak, DapatDipinjamKeluar {
 
     private int ramGB;
     private boolean chargerLengkap;
@@ -37,14 +37,14 @@ public class Laptop extends Alat implements Terlacak, BisaDibawaKeluar {
         return lokasiTerakhir;
     }
 
-    // laptop boleh dibawa keluar hanya jika siap dipinjam (charger lengkap)
+    // laptop boleh dipinjam keluar hanya jika siap dipinjam (charger lengkap)
     @Override
-    public boolean izinBawaKeluar() {
+    public boolean izinPinjamKeluar() {
         return siapDipinjam();
     }
 
     @Override
-    public int batasHariBawaKeluar() {
+    public int batasHariPinjamKeluar() {
         return 3;
     }
 }
