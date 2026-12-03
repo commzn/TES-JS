@@ -2,6 +2,8 @@ package model;
 
 public class Proyektor extends Alat implements Terlacak {
 
+    private static final long serialVersionUID = 1L;
+
     private int lumen;
     private int jamPakaiLampu;
     private String nomorSeri;
@@ -36,5 +38,10 @@ public class Proyektor extends Alat implements Terlacak {
     @Override
     public String lokasiTerakhir() {
         return lokasiTerakhir;
+    }
+
+    @Override
+    public String jenis() {
+        return "Proyektor";
     }
 }

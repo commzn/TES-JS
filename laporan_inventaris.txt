@@ -1,0 +1,15 @@
+LAPORAN INVENTARIS ALAT LABORATORIUM
+Tanggal cetak: 2026-12-03
+
+KODE       NAMA                       JENIS          STATUS        
+--------------------------------------------------------------------
+LP-001     Lenovo ThinkPad T14        Laptop         Dipinjam      
+LP-002     Asus VivoBook 14           Laptop         Tersedia      
+PJ-001     Epson EB-X51               Proyektor      Tersedia      
+PJ-002     BenQ MS550                 Proyektor      Tersedia      
+AU-001     Multimeter Fluke 117       Alat Ukur      Tersedia      
+AU-002     Osiloskop Rigol            Alat Ukur      Tersedia      
+KM-001     Kabel HDMI 2 meter         Komponen       Tersedia      
+KM-002     Adaptor USB-C ke HDMI      Komponen       Tersedia      
+
+Jumlah alat: 8

@@ -1,6 +1,10 @@
 package model;
 
-public abstract class Alat {
+import java.io.Serializable;
+
+public abstract class Alat implements Serializable {
+
+    private static final long serialVersionUID = 1L;
 
     protected String kodeAlat;
     protected String nama;
@@ -18,6 +22,8 @@ public abstract class Alat {
     }
 
     public abstract boolean siapDipinjam();
+
+    public abstract String jenis();
 
     public String laporanRingkas() {
         String status = siapDipinjam() ? "SIAP" : "TIDAK SIAP";

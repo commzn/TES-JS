@@ -2,6 +2,8 @@ package model;
 
 public class Laptop extends Alat implements Terlacak, DapatDipinjamKeluar {
 
+    private static final long serialVersionUID = 1L;
+
     private int ramGB;
     private boolean chargerLengkap;
     private String nomorSeri;
@@ -46,5 +48,10 @@ public class Laptop extends Alat implements Terlacak, DapatDipinjamKeluar {
     @Override
     public int batasHariPinjamKeluar() {
         return 3;
+    }
+
+    @Override
+    public String jenis() {
+        return "Laptop";
     }
 }

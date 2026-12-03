@@ -2,6 +2,8 @@ package model;
 
 public class Komponen extends Alat {
 
+    private static final long serialVersionUID = 1L;
+
     private int jumlahStok;
     private int jumlahMinimum;
 
@@ -21,5 +23,10 @@ public class Komponen extends Alat {
     @Override
     public boolean siapDipinjam() {
         return jumlahStok > jumlahMinimum;
+    }
+
+    @Override
+    public String jenis() {
+        return "Komponen";
     }
 }

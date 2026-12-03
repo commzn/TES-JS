@@ -4,6 +4,8 @@ import java.time.LocalDate;
 
 public class AlatUkur extends Alat implements Kalibrasiable {
 
+    private static final long serialVersionUID = 1L;
+
     private String satuan;
     private LocalDate kalibrasiTerakhir;
 
@@ -32,5 +34,10 @@ public class AlatUkur extends Alat implements Kalibrasiable {
     @Override
     public String deskripsi() {
         return super.deskripsi() + " satuan " + satuan;
+    }
+
+    @Override
+    public String jenis() {
+        return "Alat Ukur";
     }
 }

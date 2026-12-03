@@ -1,6 +1,13 @@
+import java.io.FileWriter;
+import java.io.IOException;
+import java.io.InvalidClassException;
+import java.nio.charset.StandardCharsets;
 import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
+import berkas.EksporLaporan;
+import berkas.PenyimpanBerkas;
 import eksepsi.*;
 import koleksi.Keranjang;
 import layanan.*;
@@ -113,12 +120,6 @@ public class Main {
                 + inventaris.tambah(new Komponen("LP-001", "Kembar", 2024, 1, 1)));
 
         System.out.println();
-        System.out.println("=== Menyaring koleksi dengan aman ===");
-        System.out.println("Jumlah alat sebelum: " + inventaris.semuaAlat().size());
-        inventaris.hapusYangTidakSiap();
-        System.out.println("Jumlah alat sesudah hapusYangTidakSiap: " + inventaris.semuaAlat().size());
-
-        System.out.println();
         System.out.println("=== Job Sheet 6: aturan bisnis peminjaman ===");
         LayananPeminjaman layanan = new LayananPeminjaman();
         cobaPinjam(layanan, mhs, ptg, lap2);   // laptop tanpa charger
@@ -148,6 +149,41 @@ public class Main {
         System.out.println("Mengembalikan " + lama.getNomorPeminjaman() + " untuk kedua kalinya:");
         cobaKembalikan(lama);
         System.out.println("Denda " + lama.getNomorPeminjaman() + ": Rp" + lama.hitungDenda());
+
+        System.out.println();
+        System.out.println("=== Job Sheet 7: berkas dan serialisasi ===");
+        try {
+            tulisDenganAman();
+            EksporLaporan ekspor = new EksporLaporan();
+            ekspor.tulisInventaris("laporan_inventaris.txt", inventaris.semuaAlat());
+            ekspor.tulisCSV("laporan_inventaris.csv", inventaris.semuaAlat());
+            System.out.println("Laporan teks dan CSV berhasil ditulis.");
+
+            // contoh CSV dengan nama yang mengandung koma dan tanda kutip
+            List<Alat> contohKoma = new ArrayList<>();
+            contohKoma.add(new Komponen("KM-300", "Kabel, HDMI \"premium\" 3 meter", 2024, 10, 2));
+            ekspor.tulisCSV("uji_csv_koma.csv", contohKoma);
+
+            PenyimpanBerkas penyimpan = new PenyimpanBerkas("inventaris.dat");
+            penyimpan.simpan(inventaris.semuaAlat());
+            List<Alat> hasilMuat = penyimpan.muat();
+            System.out.println("Disimpan: " + inventaris.semuaAlat().size()
+                    + " alat, dimuat kembali: " + hasilMuat.size() + " alat");
+            for (Alat a : hasilMuat) {
+                System.out.println("  " + a.deskripsi() + " | " + a.getStatus().getLabel());
+            }
+        } catch (InvalidClassException e) {
+            System.out.println("Berkas inventaris.dat dibuat oleh versi lama aplikasi dan tidak dapat "
+                    + "dibaca. Hapus berkas tersebut lalu simpan ulang.");
+        } catch (IOException | ClassNotFoundException e) {
+            System.out.println("Berkas tidak dapat diproses: " + e.getMessage());
+        }
+
+        System.out.println();
+        System.out.println("=== Menyaring koleksi dengan aman ===");
+        System.out.println("Jumlah alat sebelum: " + inventaris.semuaAlat().size());
+        inventaris.hapusYangTidakSiap();
+        System.out.println("Jumlah alat sesudah hapusYangTidakSiap: " + inventaris.semuaAlat().size());
 
         System.out.println();
         System.out.println("=== Job Sheet 6: masukan pengguna ===");
@@ -187,6 +223,13 @@ public class Main {
         } catch (DataTidakValidException e) {
             System.out.println(" DITOLAK [" + e.getNamaKolom() + "] " + e.getMessage());
         }
+    }
+
+    public static void tulisDenganAman() throws IOException {
+        try (FileWriter tulis = new FileWriter("uji_aman.txt", StandardCharsets.UTF_8)) {
+            tulis.write("Baris ini pasti tersimpan.");
+        }
+        // aliran ditutup otomatis di sini
     }
 
     public static void ujiTangguh() {

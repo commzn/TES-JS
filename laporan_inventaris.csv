@@ -1,0 +1,9 @@
+﻿Kode,Nama,Jenis,Tahun,Status,Siap Dipinjam
+LP-001,Lenovo ThinkPad T14,Laptop,2023,Dipinjam,Ya
+LP-002,Asus VivoBook 14,Laptop,2024,Tersedia,Tidak
+PJ-001,Epson EB-X51,Proyektor,2022,Tersedia,Ya
+PJ-002,BenQ MS550,Proyektor,2023,Tersedia,Tidak
+AU-001,Multimeter Fluke 117,Alat Ukur,2020,Tersedia,Tidak
+AU-002,Osiloskop Rigol,Alat Ukur,2021,Tersedia,Ya
+KM-001,Kabel HDMI 2 meter,Komponen,2021,Tersedia,Ya
+KM-002,Adaptor USB-C ke HDMI,Komponen,2022,Tersedia,Tidak
