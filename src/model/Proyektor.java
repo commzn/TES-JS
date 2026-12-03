@@ -1,15 +1,20 @@
 package model;
 
-public class Proyektor extends Alat {
+public class Proyektor extends Alat implements Terlacak {
 
     private int lumen;
     private int jamPakaiLampu;
+    private String nomorSeri;
+    private String lokasiTerakhir;
 
     public Proyektor(String kodeAlat, String nama, int tahunPerolehan,
-                     int lumen, int jamPakaiLampu) {
+                     int lumen, int jamPakaiLampu,
+                     String nomorSeri, String lokasiTerakhir) {
         super(kodeAlat, nama, tahunPerolehan);
         this.lumen = lumen;
         this.jamPakaiLampu = jamPakaiLampu;
+        this.nomorSeri = nomorSeri;
+        this.lokasiTerakhir = lokasiTerakhir;
     }
 
     @Override
@@ -21,5 +26,15 @@ public class Proyektor extends Alat {
     @Override
     public boolean siapDipinjam() {
         return jamPakaiLampu <= 2000;
+    }
+
+    @Override
+    public String nomorSeri() {
+        return nomorSeri;
+    }
+
+    @Override
+    public String lokasiTerakhir() {
+        return lokasiTerakhir;
     }
 }

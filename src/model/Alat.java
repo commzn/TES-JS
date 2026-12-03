@@ -1,6 +1,6 @@
 package model;
 
-public class Alat {
+public abstract class Alat {
 
     protected String kodeAlat;
     protected String nama;
@@ -16,9 +16,7 @@ public class Alat {
         return kodeAlat + " - " + nama + " (" + tahunPerolehan + ")";
     }
 
-    public boolean siapDipinjam() {
-        return true;
-    }
+    public abstract boolean siapDipinjam();
 
     public String getNama() {
         return nama;

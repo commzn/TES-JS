@@ -2,7 +2,7 @@ package model;
 
 import java.time.LocalDate;
 
-public class AlatUkur extends Alat {
+public class AlatUkur extends Alat implements Kalibrasiable {
 
     private String satuan;
     private LocalDate kalibrasiTerakhir;
@@ -15,15 +15,22 @@ public class AlatUkur extends Alat {
     }
 
     @Override
-    public String deskripsi() {
-        return super.deskripsi() + " satuan " + satuan
-                + ", kalibrasi terakhir " + kalibrasiTerakhir;
+    public LocalDate jatuhTempoKalibrasi() {
+        return kalibrasiTerakhir.plusMonths(12);
     }
 
-    // siap dipinjam apabila kalibrasi terakhir belum lewat 12 bulan dari hari ini
+    @Override
+    public boolean perluKalibrasi() {
+        return LocalDate.now().isAfter(jatuhTempoKalibrasi());
+    }
+
     @Override
     public boolean siapDipinjam() {
-        LocalDate batas = kalibrasiTerakhir.plusMonths(12);
-        return !LocalDate.now().isAfter(batas);
+        return !perluKalibrasi();
+    }
+
+    @Override
+    public String deskripsi() {
+        return super.deskripsi() + " satuan " + satuan;
     }
 }
