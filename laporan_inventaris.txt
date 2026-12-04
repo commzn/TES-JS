@@ -1,5 +1,5 @@
 LAPORAN INVENTARIS ALAT LABORATORIUM
-Tanggal cetak: 2026-12-03
+Tanggal cetak: 2026-12-04
 
 KODE       NAMA                       JENIS          STATUS        
 --------------------------------------------------------------------
