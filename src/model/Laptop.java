@@ -50,6 +50,14 @@ public class Laptop extends Alat implements Terlacak, DapatDipinjamKeluar {
         return 3;
     }
 
+    public int getRamGB() {
+        return ramGB;
+    }
+
+    public boolean isChargerLengkap() {
+        return chargerLengkap;
+    }
+
     @Override
     public String jenis() {
         return "Laptop";

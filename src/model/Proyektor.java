@@ -40,6 +40,14 @@ public class Proyektor extends Alat implements Terlacak {
         return lokasiTerakhir;
     }
 
+    public int getLumen() {
+        return lumen;
+    }
+
+    public int getJamPakaiLampu() {
+        return jamPakaiLampu;
+    }
+
     @Override
     public String jenis() {
         return "Proyektor";

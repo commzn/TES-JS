@@ -25,6 +25,14 @@ public class Komponen extends Alat {
         return jumlahStok > jumlahMinimum;
     }
 
+    public int getJumlahStok() {
+        return jumlahStok;
+    }
+
+    public int getJumlahMinimum() {
+        return jumlahMinimum;
+    }
+
     @Override
     public String jenis() {
         return "Komponen";

@@ -6,6 +6,10 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
+import basisdata.AlatDAO;
+import basisdata.AlatDAOMemori;
+import basisdata.AlatDAOMySQL;
+import basisdata.KoneksiDB;
 import berkas.EksporLaporan;
 import berkas.PenyimpanBerkas;
 import eksepsi.*;
@@ -151,6 +155,7 @@ public class Main {
         System.out.println("Denda " + lama.getNomorPeminjaman() + ": Rp" + lama.hitungDenda());
 
         System.out.println();
+        List<Alat> salinanInventaris = inventaris.semuaAlat();
         System.out.println("=== Job Sheet 7: berkas dan serialisasi ===");
         try {
             tulisDenganAman();
@@ -186,6 +191,19 @@ public class Main {
         System.out.println("Jumlah alat sesudah hapusYangTidakSiap: " + inventaris.semuaAlat().size());
 
         System.out.println();
+        System.out.println("=== Job Sheet 8: basis data dan pola DAO ===");
+        if (KoneksiDB.getInstance().ujiKoneksi()) {
+            System.out.println("Koneksi berhasil");
+            ujiCrud(new AlatDAOMySQL());
+        } else {
+            System.out.println("Koneksi gagal, periksa MySQL dan pustaka penghubung");
+        }
+
+        System.out.println();
+        System.out.println("--- Tugas mandiri: sumber data memori, kode pemanggil sama ---");
+        ujiCrud(new AlatDAOMemori(salinanInventaris));
+
+        System.out.println();
         System.out.println("=== Job Sheet 6: masukan pengguna ===");
         ujiTangguh();
     }
@@ -194,6 +212,31 @@ public class Main {
         System.out.println("--- " + judul + " ---");
         for (Alat a : hasil) {
             System.out.println(a.laporanRingkas() + " " + a.getTahunPerolehan());
+        }
+    }
+
+    // sama persis untuk setiap implementasi AlatDAO
+    private static void ujiCrud(AlatDAO dao) {
+        System.out.println("Sumber terpilih : " + dao.namaSumber());
+        try {
+            System.out.println("Jumlah alat awal : " + dao.semua().size());
+
+            Laptop uji = new Laptop("LP-999", "Acer Aspire Uji", 2024, 8, true,
+                    "SN-UJI-0001", "Lab Pemrograman 1");
+            dao.simpan(uji);
+            System.out.println("Setelah simpan : " + dao.semua().size());
+
+            Laptop diubah = new Laptop("LP-999", "Acer Aspire Uji (diubah)", 2024, 16, true,
+                    "SN-UJI-0001", "Lab Pemrograman 1");
+            dao.perbarui(diubah);
+            Alat ditemukan = dao.cariKode("LP-999");
+            System.out.println("Setelah perbarui : "
+                    + (ditemukan != null ? ditemukan.getNama() : "tidak ditemukan"));
+
+            dao.hapus("LP-999");
+            System.out.println("Setelah hapus : " + dao.semua().size());
+        } catch (KesalahanBasisDataException e) {
+            System.out.println(" GAGAL " + e.getMessage());
         }
     }
 

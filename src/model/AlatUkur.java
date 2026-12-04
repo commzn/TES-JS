@@ -36,6 +36,14 @@ public class AlatUkur extends Alat implements Kalibrasiable {
         return super.deskripsi() + " satuan " + satuan;
     }
 
+    public String getSatuan() {
+        return satuan;
+    }
+
+    public LocalDate getKalibrasiTerakhir() {
+        return kalibrasiTerakhir;
+    }
+
     @Override
     public String jenis() {
         return "Alat Ukur";
