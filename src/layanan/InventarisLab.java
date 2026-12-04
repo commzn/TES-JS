@@ -24,6 +24,14 @@ public class InventarisLab {
         return daftarAlat.putIfAbsent(alat.getKodeAlat(), alat) == null;
     }
 
+    // mengganti seluruh isi inventaris dengan data baru dari sumber penyimpanan
+    public void muatUlang(List<Alat> baru) {
+        daftarAlat.clear();
+        for (Alat a : baru) {
+            daftarAlat.put(a.getKodeAlat(), a);
+        }
+    }
+
     public List<Alat> semuaAlat() {
         return new ArrayList<>(daftarAlat.values());
     }
